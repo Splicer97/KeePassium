@@ -1,60 +1,42 @@
 {
-  "originHash" : "895a696c7321b6fb522dc09bca9d7a27a890a1439082cdde21b69dc92865eb33",
-  "pins" : [
+  "originHash": "895a696c7321b6fb522dc09bca9d7a27a890a1439082cdde21b69dc92865eb33",
+  "pins": [
     {
-      "identity" : "microsoft-authentication-library-for-objc",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/microsoft-authentication-library-for-objc/",
-      "state" : {
-        "branch" : "keepassium-177",
-        "revision" : "7eba2116b99ff3b3323574e00de92d60ba556be8"
+      "identity": "swiftcbor",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/keepassium/SwiftCBOR.git",
+      "state": {
+        "branch": "keepassium-156",
+        "revision": "04ccff117f6549121d5721ec84fdf0162122b90e"
       }
     },
     {
-      "identity" : "ms-intune-app-sdk-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/ms-intune-app-sdk-ios",
-      "state" : {
-        "branch" : "keepassium-177",
-        "revision" : "a0960d009755489b0abef82590c08b71a7e79847"
+      "identity": "swiftdomainparser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/keepassium/SwiftDomainParser",
+      "state": {
+        "branch": "keepassium",
+        "revision": "17642aa186caca61ab008dc5a4ebda770d93033a"
       }
     },
     {
-      "identity" : "swiftcbor",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/SwiftCBOR.git",
-      "state" : {
-        "branch" : "keepassium-156",
-        "revision" : "04ccff117f6549121d5721ec84fdf0162122b90e"
+      "identity": "yubikit-ios",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/keepassium/yubikit-ios.git",
+      "state": {
+        "branch": "keepassium-165",
+        "revision": "9a463723b88af1fdc4f0f4350aeee4e156bf2cf9"
       }
     },
     {
-      "identity" : "swiftdomainparser",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/SwiftDomainParser",
-      "state" : {
-        "branch" : "keepassium",
-        "revision" : "17642aa186caca61ab008dc5a4ebda770d93033a"
-      }
-    },
-    {
-      "identity" : "yubikit-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/yubikit-ios.git",
-      "state" : {
-        "branch" : "keepassium-165",
-        "revision" : "9a463723b88af1fdc4f0f4350aeee4e156bf2cf9"
-      }
-    },
-    {
-      "identity" : "zxcvbn-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/keepassium/zxcvbn-ios/",
-      "state" : {
-        "branch" : "keepassium",
-        "revision" : "7952c8fdd2cb64b2b397f8504947d92f6ee9e224"
+      "identity": "zxcvbn-ios",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/keepassium/zxcvbn-ios/",
+      "state": {
+        "branch": "keepassium",
+        "revision": "7952c8fdd2cb64b2b397f8504947d92f6ee9e224"
       }
     }
   ],
-  "version" : 3
+  "version": 3
 }

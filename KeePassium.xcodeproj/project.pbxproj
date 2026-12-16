@@ -14,66 +14,6 @@
 		750CFBD321BA9ACD00E62B09 /* KeePassium AutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 750CFBC721BA9ACD00E62B09 /* KeePassium AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		750CFBD721BA9B6200E62B09 /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
 		751146E6233F9E2900443BCD /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 751146E5233F9E2900443BCD /* KeePassiumLib.framework */; };
-		754A34CA2EB0F89C0050FBC4 /* IntuneMAMSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 754A34C92EB0F89C0050FBC4 /* IntuneMAMSwift */; };
-		7550D242215D792000360E0C /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7550D231215D758800360E0C /* AuthenticationServices.framework */; };
-		756D946D2BA2F27D0084BDF5 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = 756D946C2BA2F27D0084BDF5 /* YubiKit */; settings = {ATTRIBUTES = (Weak, ); }; };
-		756D946F2BA2F29F0084BDF5 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = 756D946E2BA2F29F0084BDF5 /* YubiKit */; };
-		757687DE21940CEB00305F97 /* KeePassiumLib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		75966332303758B900393938 /* KPM Pro AutoFill Confirmation.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75966330303757C200393938 /* KPM Pro AutoFill Confirmation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		7598963F2341590300DF39AA /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
-		759896402341590300DF39AA /* KeePassiumLib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		75A26778228F4E820097C693 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75A26777228F4E820097C693 /* StoreKit.framework */; };
-		75B38C4D233E5B7C006BDEFC /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7550D231215D758800360E0C /* AuthenticationServices.framework */; };
-		75B38C4E233E5B7C006BDEFC /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75CD363E21521FAE0018AF46 /* LocalAuthentication.framework */; };
-		75B38C4F233E5B7C006BDEFC /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75A26777228F4E820097C693 /* StoreKit.framework */; };
-		75CD363F21521FAF0018AF46 /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75CD363E21521FAE0018AF46 /* LocalAuthentication.framework */; };
-		75D0766C28B639D200F02E39 /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
-		75D0766D28B639D200F02E39 /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75CD363E21521FAE0018AF46 /* LocalAuthentication.framework */; };
-		75D0766E28B639D200F02E39 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7550D231215D758800360E0C /* AuthenticationServices.framework */; };
-		75D0766F28B639D200F02E39 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75A26777228F4E820097C693 /* StoreKit.framework */; };
-		75D0767028B639D200F02E39 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = 75D075AE28B639D200F02E39 /* YubiKit */; settings = {ATTRIBUTES = (Weak, ); }; };
-		75D076D328B639D200F02E39 /* KeePassiumLib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		75D1C58627B415480079E97E /* YubiKit in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 75D1C58527B415480079E97E /* YubiKit */; settings = {ATTRIBUTES = (Weak, ); }; };
-		75D1C58827B4155E0079E97E /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = 75D1C58727B4155E0079E97E /* YubiKit */; settings = {ATTRIBUTES = (Weak, ); }; };
-		75D218F829C21FCB00D6F327 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D218F729C21FCB00D6F327 /* MessageUI.framework */; };
-		75D218FA29C2205100D6F327 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D218F929C2205000D6F327 /* AudioToolbox.framework */; };
-		75D218FC29C2205700D6F327 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D218FB29C2205700D6F327 /* CoreServices.framework */; };
-		75D218FE29C2206000D6F327 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D218FD29C2206000D6F327 /* ImageIO.framework */; };
-		75D2190229C2209300D6F327 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D2190129C2209300D6F327 /* QuartzCore.framework */; };
-		75D2190429C2209900D6F327 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D2190329C2209900D6F327 /* Security.framework */; };
-		75D2190629C220A000D6F327 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D2190529C220A000D6F327 /* SystemConfiguration.framework */; };
-		75D2190829C220A700D6F327 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D2190729C220A600D6F327 /* WebKit.framework */; };
-		75D2191529C2214B00D6F327 /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D218FF29C2206A00D6F327 /* libc++.tbd */; };
-		75D2191629C2215600D6F327 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 75D2190029C2207D00D6F327 /* libsqlite3.tbd */; };
-		75D2192F29C4C24800D6F327 /* MSAL in Frameworks */ = {isa = PBXBuildFile; productRef = 75D2192E29C4C24800D6F327 /* MSAL */; };
-		75D7DFAA233E5E310029AD87 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7550D231215D758800360E0C /* AuthenticationServices.framework */; };
-		75D7DFC7233E5E8C0029AD87 /* KeePassium Pro AutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75D7DFBE233E5E310029AD87 /* KeePassium Pro AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		75FEC2232175292C0034334B /* KeePassiumLib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75FEC2222175292C0034334B /* KeePassiumLib.framework */; };
-		F3256CC52EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F3256CAD2EAE1EB90042DF93 /* KPM AutoFill Confirmation.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		F331EF282A8509860084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF272A8509860084473D /* Zxcvbn */; };
-		F331EF2A2A8509A10084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF292A8509A10084473D /* Zxcvbn */; };
-		F331EF2C2A8509AC0084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF2B2A8509AC0084473D /* Zxcvbn */; };
-		F331EF2E2A8509B30084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF2D2A8509B30084473D /* Zxcvbn */; };
-		F331EF302A8509BA0084473D /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F331EF2F2A8509BA0084473D /* Zxcvbn */; };
-		F37CAA492A88F7E30000EF64 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = F37CAA482A88F7E30000EF64 /* YubiKit */; };
-		F37CAA4B2A88F7E30000EF64 /* Zxcvbn in Frameworks */ = {isa = PBXBuildFile; productRef = F37CAA4A2A88F7E30000EF64 /* Zxcvbn */; };
-/* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		75060C5A2B8CEADF006C7B50 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 754BF0732082A6BD00E3A292 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 75060C542B8CEA84006C7B50;
-			remoteInfo = MacBridge;
-		};
-		75060C5D2B8CEB33006C7B50 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 754BF0732082A6BD00E3A292 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 75060C542B8CEA84006C7B50;
-			remoteInfo = MacBridge;
-		};
 		75060C602B8CEB3E006C7B50 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 754BF0732082A6BD00E3A292 /* Project object */;
@@ -845,11 +785,9 @@
 				75D218FC29C2205700D6F327 /* CoreServices.framework in Frameworks */,
 				75D2191629C2215600D6F327 /* libsqlite3.tbd in Frameworks */,
 				75D0766E28B639D200F02E39 /* AuthenticationServices.framework in Frameworks */,
-				75D2192F29C4C24800D6F327 /* MSAL in Frameworks */,
 				75D218FE29C2206000D6F327 /* ImageIO.framework in Frameworks */,
 				75D218FA29C2205100D6F327 /* AudioToolbox.framework in Frameworks */,
 				75D0766F28B639D200F02E39 /* StoreKit.framework in Frameworks */,
-				754A34CA2EB0F89C0050FBC4 /* IntuneMAMSwift in Frameworks */,
 				75D0767028B639D200F02E39 /* YubiKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1087,9 +1025,7 @@
 			name = "KeePassium Org";
 			packageProductDependencies = (
 				75D075AE28B639D200F02E39 /* YubiKit */,
-				75D2192E29C4C24800D6F327 /* MSAL */,
 				F331EF2F2A8509BA0084473D /* Zxcvbn */,
-				754A34C92EB0F89C0050FBC4 /* IntuneMAMSwift */,
 			);
 			productName = KeePassium;
 			productReference = 75D076D828B639D200F02E39 /* KeePassium Org.app */;
@@ -1269,9 +1205,7 @@
 			mainGroup = 754BF0722082A6BD00E3A292;
 			packageReferences = (
 				75D1C58427B415480079E97E /* XCRemoteSwiftPackageReference "yubikit-ios" */,
-				75D2192B29C4C23700D6F327 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */,
 				F331EF262A8509860084473D /* XCRemoteSwiftPackageReference "zxcvbn-ios" */,
-				754A34C62EB0F81A0050FBC4 /* XCRemoteSwiftPackageReference "ms-intune-app-sdk-ios" */,
 			);
 			preferredProjectObjectVersion = 48;
 			productRefGroup = 754BF07C2082A6BD00E3A292 /* Products */;
@@ -2354,14 +2288,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		754A34C62EB0F81A0050FBC4 /* XCRemoteSwiftPackageReference "ms-intune-app-sdk-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/keepassium/ms-intune-app-sdk-ios";
-			requirement = {
-				branch = "keepassium-177";
-				kind = branch;
-			};
-		};
 		75D075AF28B639D200F02E39 /* XCRemoteSwiftPackageReference "yubikit-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/keepassium/yubikit-ios.git";
@@ -2378,14 +2304,6 @@
 				kind = branch;
 			};
 		};
-		75D2192B29C4C23700D6F327 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/keepassium/microsoft-authentication-library-for-objc/";
-			requirement = {
-				branch = "keepassium-177";
-				kind = branch;
-			};
-		};
 		F331EF262A8509860084473D /* XCRemoteSwiftPackageReference "zxcvbn-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/keepassium/zxcvbn-ios/";
@@ -2397,11 +2315,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		754A34C92EB0F89C0050FBC4 /* IntuneMAMSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 754A34C62EB0F81A0050FBC4 /* XCRemoteSwiftPackageReference "ms-intune-app-sdk-ios" */;
-			productName = IntuneMAMSwift;
-		};
 		756D946C2BA2F27D0084BDF5 /* YubiKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 75D1C58427B415480079E97E /* XCRemoteSwiftPackageReference "yubikit-ios" */;
@@ -2426,11 +2339,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 75D1C58427B415480079E97E /* XCRemoteSwiftPackageReference "yubikit-ios" */;
 			productName = YubiKit;
-		};
-		75D2192E29C4C24800D6F327 /* MSAL */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 75D2192B29C4C23700D6F327 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */;
-			productName = MSAL;
 		};
 		F331EF272A8509860084473D /* Zxcvbn */ = {
 			isa = XCSwiftPackageProductDependency;
