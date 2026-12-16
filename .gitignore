@@ -20,6 +20,7 @@ xcuserdata/
 /*.gcno
 **/xcshareddata/WorkspaceSettings.xcsettings
 DerivedData/
+build-local/
 KeePassium.xcodeproj/xcshareddata/
 
 # License verification files

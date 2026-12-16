@@ -55,6 +55,37 @@ public class Keychain {
     public static let shared = Keychain()
 
     private static let accessGroup: String? = nil
+
+    /// Ad-hoc signed builds have no `keychain-access-groups` entitlement (a restricted entitlement),
+    /// so the system keychain always fails with `errSecMissingEntitlement`. In that case we fall back
+    /// to a private, user-only readable storage inside the app's own sandbox container.
+    private static let usesFileFallback: Bool = {
+        let probeService = "KeePassium.entitlementProbe"
+        let probeAccount = "probe"
+        var addQuery: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: probeService,
+            kSecAttrAccount as String: probeAccount,
+            kSecValueData as String: Data([1]),
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+        ]
+        var status = SecItemAdd(addQuery as CFDictionary, nil)
+        if status == errSecDuplicateItem {
+            status = errSecSuccess
+        }
+        if status == errSecSuccess {
+            let deleteQuery: [String: Any] = [
+                kSecClass as String: kSecClassGenericPassword,
+                kSecAttrService as String: probeService,
+                kSecAttrAccount as String: probeAccount,
+            ]
+            SecItemDelete(deleteQuery as CFDictionary)
+            return false
+        }
+        Diag.warning("System keychain is unavailable [status: \(status)], using local file storage instead")
+        return true
+    }()
+
     private enum Service: String, CaseIterable {
         case general = "KeePassium"
         case databaseSettings = "KeePassium.dbSettings"
@@ -90,6 +121,7 @@ public class Keychain {
         maybeUpgradeKeychainFormat()
 
         let hasMemoryProtectionKeyDisappeared =
+            !Self.usesFileFallback &&
             SecureEnclave.isAvailable &&
             !Settings.current.isFirstLaunch &&
             !isMemoryProtectionKeyExist()
@@ -118,7 +150,57 @@ public class Keychain {
         return result
     }
 
+    private var fallbackStorageDirectory: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        return base.appendingPathComponent("KeePassiumFallbackKeychain", isDirectory: true)
+    }
+
+    private func fallbackServiceDirectory(_ service: Service) -> URL {
+        let name = service.rawValue.replacingOccurrences(of: "/", with: "_")
+        return fallbackStorageDirectory.appendingPathComponent(name, isDirectory: true)
+    }
+
+    private func fallbackItemURL(service: Service, account: String) -> URL {
+        let digest = SHA256.hash(data: Data(account.utf8))
+            .map { String(format: "%02x", $0) }
+            .joined()
+        return fallbackServiceDirectory(service).appendingPathComponent(digest + ".plist")
+    }
+
+    private func fallbackReadItem(at url: URL) -> [String: Any]? {
+        guard let data = try? Data(contentsOf: url),
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil),
+              let dict = plist as? [String: Any]
+        else {
+            return nil
+        }
+        return dict
+    }
+
+    private func fallbackWriteItem(_ dict: [String: Any], to url: URL) throws {
+        let dir = url.deletingLastPathComponent()
+        try FileManager.default.createDirectory(
+            at: dir,
+            withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700]
+        )
+        let data = try PropertyListSerialization.data(fromPropertyList: dict, format: .binary, options: 0)
+        try data.write(to: url, options: .atomic)
+        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+    }
+
     private func get(service: Service, account: String) throws -> Data? {
+        if Self.usesFileFallback {
+            let url = fallbackItemURL(service: service, account: account)
+            guard let dict = fallbackReadItem(at: url),
+                  let storedAccount = dict["account"] as? String,
+                  storedAccount == account
+            else {
+                return nil
+            }
+            return dict["data"] as? Data
+        }
+
         var query = makeQuery(service: service, account: account)
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         query[kSecReturnAttributes as String] = kCFBooleanTrue
@@ -145,6 +227,22 @@ public class Keychain {
     }
 
     private func getAccounts(service: Service) throws -> [String] {
+        if Self.usesFileFallback {
+            let dir = fallbackServiceDirectory(service)
+            guard let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) else {
+                return []
+            }
+            return files.compactMap { url in
+                guard url.pathExtension == "plist",
+                      let dict = fallbackReadItem(at: url),
+                      let account = dict["account"] as? String
+                else {
+                    return nil
+                }
+                return account
+            }
+        }
+
         var query = makeQuery(service: service, account: nil)
         query[kSecReturnAttributes as String] = kCFBooleanTrue
         query[kSecMatchLimit as String] = kSecMatchLimitAll
@@ -168,6 +266,12 @@ public class Keychain {
     }
 
     private func set(service: Service, account: String, data: Data) throws {
+        if Self.usesFileFallback {
+            let url = fallbackItemURL(service: service, account: account)
+            try fallbackWriteItem(["account": account, "data": data], to: url)
+            return
+        }
+
         if let _ = try get(service: service, account: account) {
             let query = makeQuery(service: service, account: account)
             let attrsToUpdate: [String: Any] = [
@@ -193,6 +297,17 @@ public class Keychain {
     }
 
     private func remove(service: Service, account: String?) throws {
+        if Self.usesFileFallback {
+            if let account {
+                let url = fallbackItemURL(service: service, account: account)
+                try? FileManager.default.removeItem(at: url)
+            } else {
+                let dir = fallbackServiceDirectory(service)
+                try? FileManager.default.removeItem(at: dir)
+            }
+            return
+        }
+
         let query = makeQuery(service: service, account: account)
         let status = SecItemDelete(query as CFDictionary)
         if status != noErr && status != errSecItemNotFound {
@@ -202,6 +317,11 @@ public class Keychain {
 
     @discardableResult
     private func removeAll() -> Bool {
+        if Self.usesFileFallback {
+            try? FileManager.default.removeItem(at: fallbackStorageDirectory)
+            return true
+        }
+
         let secItemClasses = [
             kSecClassGenericPassword,
             kSecClassInternetPassword,
@@ -757,6 +877,9 @@ public extension Keychain {
 
 extension Keychain {
     public func isDataAvailable() -> Bool {
+        if Self.usesFileFallback {
+            return true
+        }
         var query = makeQuery(service: .general, account: dataLockedFlag)
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         let context = LAContext()
