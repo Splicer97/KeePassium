@@ -10,13 +10,17 @@ import Foundation
 
 public extension UserDefaults {
     static var appGroupShared: UserDefaults {
-        guard let instance = UserDefaults(suiteName: AppGroup.id) else {
-            fatalError("Failed to create app group user defaults.")
-        }
-        return instance
+        // Ad-hoc signed builds run in a sandbox but cannot actually write into the App Group
+        // container (the group is not provisioned for them). `UserDefaults(suiteName:)` then
+        // silently fails to persist anything, making the app treat every launch as a first
+        // launch and reset its storage. Use the app's own preferences instead; there is no
+        // AutoFill extension in the local build to share settings with.
+        .standard
     }
 
     static func eraseAppGroupShared() {
-        appGroupShared.removePersistentDomain(forName: AppGroup.id)
+        if let bundleID = Bundle.main.bundleIdentifier {
+            standard.removePersistentDomain(forName: bundleID)
+        }
     }
 }

@@ -36,6 +36,14 @@ result to `~/Applications/KeePassium Pro.app`.
    `~/Library/Containers/com.keepassium.ios.pro/Data/Library/Application Support/KeePassiumFallbackKeychain/`
    (directories `0700`, files `0600`). On properly signed builds the system
    Keychain is still used and nothing changes.
+4. **Persistent settings for ad-hoc builds** — an ad-hoc sandboxed app cannot
+   write into the App Group container/preferences (the group is not provisioned
+   for it). Without a fix, settings did not persist, every launch looked like a
+   first launch and `SettingsMigrator` wiped the keychain storage. Now
+   `UserDefaults.appGroupShared` uses the app's own `UserDefaults.standard`,
+   and `AppGroup.sharedContainerURL` probes the group container for writability
+   and falls back to `Library/Application Support/KeePassiumShared` inside the
+   app container (used for database backups and custom wordlists).
 
 ## Limitations of the ad-hoc build
 

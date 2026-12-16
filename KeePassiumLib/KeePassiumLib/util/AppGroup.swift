@@ -35,6 +35,24 @@ public class AppGroup {
 
     public static let donateURL = URL(string: appURLScheme + "://donate")!
 
+    /// Writable container shared between the app and its extensions.
+    /// For ad-hoc signed builds the system App Group container exists but is not writable,
+    /// so fall back to a directory inside the app's own sandbox container.
+    public static var sharedContainerURL: URL {
+        let fileManager = FileManager.default
+        if let groupURL = fileManager.containerURL(forSecurityApplicationGroupIdentifier: id) {
+            let probeURL = groupURL.appendingPathComponent(".write-probe-\(ProcessInfo.processInfo.processIdentifier)")
+            if (try? Data().write(to: probeURL, options: .atomic)) != nil {
+                try? fileManager.removeItem(at: probeURL)
+                return groupURL
+            }
+        }
+        let baseURL = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        let fallbackURL = baseURL.appendingPathComponent("KeePassiumShared", isDirectory: true)
+        try? fileManager.createDirectory(at: fallbackURL, withIntermediateDirectories: true, attributes: nil)
+        return fallbackURL
+    }
+
     public static var isMainApp: Bool {
         return applicationShared != nil
     }
